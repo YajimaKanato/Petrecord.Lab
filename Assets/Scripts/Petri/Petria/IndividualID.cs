@@ -12,7 +12,7 @@ namespace Petrecord.Petria.Definition
         public override int GetHashCode() => ID.GetHashCode();
 
         public static bool operator ==(IndividualID left, IndividualID right) => left.Equals(right);
-        
-        public static bool operator !=(IndividualID left, IndividualID right) => left.Equals(right);
+
+        public static bool operator !=(IndividualID left, IndividualID right) => !left.Equals(right);
     }
 }
