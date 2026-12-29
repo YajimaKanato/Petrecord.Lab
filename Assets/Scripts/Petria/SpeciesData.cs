@@ -11,5 +11,15 @@ namespace Petrecord.Petria.Definition
         public readonly SimulationData SimulationData;
         /// <summary>投入データ</summary>
         public readonly InjectionData InjectionData;
+
+        public SpeciesData(
+            Species species,
+            SimulationData simulationData,
+            InjectionData injectionData)
+        {
+            Species = species;
+            SimulationData = simulationData;
+            InjectionData = injectionData;
+        }
     }
 }
