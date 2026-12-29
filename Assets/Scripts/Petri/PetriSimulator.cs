@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Petrecord.Definition;
 using Petrecord.Petria.Definition;
@@ -11,6 +12,7 @@ namespace Petrecord.Petri
         /// <summary>ペトリ皿の状態</summary>
         readonly PetriModel _petriModel;
         readonly Random _random = new();
+        Task _injectTask;
 
         public PetriSimulator(
             float radius,
@@ -36,7 +38,8 @@ namespace Petrecord.Petri
             foreach (var individual in individualModels)
             {
                 if (individual == null) continue;
-                await _petriModel.TryInjection(individual.Species, GetRandomInsidePosition());
+                var position = Vector2.RandomNormalizedDirection(_random) * (float)(_petriModel.Radius * Math.Sqrt(_random.NextDouble()));
+                await TryInject(individual.Species, position);
             }
         }
 
@@ -50,19 +53,57 @@ namespace Petrecord.Petri
         }
 
         /// <summary>
-        /// ペトリ皿内のランダムな座標を返すメソッド
+        /// ペトリアを投入するメソッド
         /// </summary>
-        /// <returns>ペトリ皿内のランダムな座標</returns>
-        Vector2 GetRandomInsidePosition()
+        /// <param name="species">種類</param>
+        /// <param name="position">座標</param>
+        /// <param name="token">キャンセルトークン</param>
+        /// <returns>実行タスク</returns>
+        /// <exception cref="InvalidOperationException">タスクが実行中</exception>
+        public async Task TryInject(
+            Species species,
+            Vector2 position,
+            CancellationToken token = default)
         {
-            var degree = _random.NextDouble() * 360.0;
-            var radians = degree * (Math.PI / 180.0);
+            // タスク実行中
+            if (_injectTask is { IsCompleted: false })
+            {
+                throw new InvalidOperationException();
+            }
 
-            // 円の面積に対して一様になるように中心からの距離を決める
-            var distance = _petriModel.Radius * Math.Sqrt(_random.NextDouble());
-            return new Vector2(
-                (float)(distance * Math.Cos(radians)),
-                (float)(distance * Math.Sin(radians)));
+            _injectTask = InjectWithTimeoutAsync(species, position, token);
+            await _injectTask;
+        }
+
+        /// <summary>
+        /// タイムアウトか投入完了を待つメソッド
+        /// </summary>
+        /// <param name="species">種類</param>
+        /// <param name="position">座標</param>
+        /// <param name="token">キャンセルトークン</param>
+        /// <returns>実行タスク</returns>
+        async Task InjectWithTimeoutAsync(
+            Species species,
+            Vector2 position,
+            CancellationToken token)
+        {
+            // 使い捨てトークンソースにキャンセル時間を設定
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(token);
+            cts.CancelAfter(TimeSpan.FromSeconds(1));
+
+            IndividualModel model = null;
+            try
+            {
+                model = await _petriModel.TryInject(species, position, cts.Token);
+            }
+            catch (OperationCanceledException oce)
+            {
+
+            }
+            catch (Exception e)
+            {
+
+            }
         }
     }
 }
