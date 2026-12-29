@@ -1,3 +1,5 @@
+using Petrecord.Definition;
+
 namespace Petrecord.Petria.Definition
 {
     /// <summary>ペトリアのシミュレーションに関するデータ</summary>
@@ -7,11 +9,14 @@ namespace Petrecord.Petria.Definition
         public readonly float MoveSpeed;
         /// <summary>大きさ</summary>
         public readonly float Size;
+        /// <summary>寿命</summary>
+        public readonly LifeTime LifeTime;
 
-        public SimulationData(float moveSpeed, float size)
+        public SimulationData(float moveSpeed, float size, LifeTime lifeTime)
         {
             MoveSpeed = moveSpeed;
             Size = size;
+            LifeTime = lifeTime;
         }
     }
 }

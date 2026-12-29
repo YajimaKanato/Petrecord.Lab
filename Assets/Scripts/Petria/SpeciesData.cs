@@ -1,4 +1,4 @@
-using UnityEngine;
+using Petrecord.Definition;
 
 namespace Petrecord.Petria.Definition
 {
@@ -9,5 +9,7 @@ namespace Petrecord.Petria.Definition
         public readonly Species Species;
         /// <summary>シミュレーションデータ</summary>
         public readonly SimulationData SimulationData;
-    }   
+        /// <summary>投入データ</summary>
+        public readonly InjectionData InjectionData;
+    }
 }
