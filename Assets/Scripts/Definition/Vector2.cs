@@ -78,5 +78,19 @@ namespace Petrecord.Definition
 
             return new Vector2((float)(vector.X / magnitude), (float)(vector.Y / magnitude));
         }
+
+        /// <summary>
+        /// ランダムな正規化されたベクトルを返すメソッド
+        /// </summary>
+        /// <param name="random">ランダムクラス</param>
+        /// <returns>正規化されたベクトル</returns>
+        public static Vector2 RandomNormalizedDirection(Random random)
+        {
+            if (random == null) return Right;
+            var degree = random.NextDouble() * 360.0;
+            var radians = degree * (Math.PI / 180.0);
+
+            return new Vector2((float)Math.Cos(radians), (float)Math.Sin(radians));
+        }
     }
 }
