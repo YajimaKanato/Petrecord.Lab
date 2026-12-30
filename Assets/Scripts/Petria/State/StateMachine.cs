@@ -1,4 +1,5 @@
 using System;
+using Petrecord.Petria.Model;
 
 namespace Petrecord.Petria.State
 {
@@ -7,9 +8,13 @@ namespace Petrecord.Petria.State
     {
         /// <summary>現在ステート</summary>
         IState _currentState;
+        /// <summary>このステートマシンを使っている個体</summary>
+        IndividualModel _model;
 
-        public StateMachine(State startState)
+        public StateMachine(State startState, IndividualModel model)
         {
+            _model = model
+                ?? throw new ArgumentNullException(nameof(model));
             ChangeState(startState);
         }
 

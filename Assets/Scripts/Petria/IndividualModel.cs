@@ -1,4 +1,6 @@
+using System;
 using Petrecord.Definition;
+using Petrecord.Petria.State;
 
 namespace Petrecord.Petria.Model
 {
@@ -6,9 +8,11 @@ namespace Petrecord.Petria.Model
     public class IndividualModel
     {
         /// <summary>個体識別番号</summary>
-        IndividualID _individualID;
+        readonly IndividualID _individualID;
         /// <summary>ペトリアの種類</summary>
-        Species _species;
+        readonly Species _species;
+        /// <summary>状態管理オブジェクト</summary>
+        readonly StateMachine _stateMachine;
         /// <summary>座標</summary>
         Vector2 _position;
         /// <summary>正面ベクトル</summary>
@@ -31,8 +35,11 @@ namespace Petrecord.Petria.Model
             Vector2 direction,
             LifeTime lifeTimeElapsed)
         {
+            // if (stateMachine == null) throw new ArgumentNullException(nameof(stateMachine));
+
             _individualID = individualID;
             _species = species;
+            // _stateMachine = stateMachine;
             _position = position;
             _direction = direction;
             _lifeTimeElapsed = lifeTimeElapsed;
