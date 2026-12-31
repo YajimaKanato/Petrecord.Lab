@@ -1,5 +1,4 @@
 using System;
-using Petrecord.Petria.Model;
 
 namespace Petrecord.Petria.State
 {
@@ -8,14 +7,13 @@ namespace Petrecord.Petria.State
     {
         /// <summary>現在ステート</summary>
         IState _currentState;
-        /// <summary>このステートマシンを使っている個体</summary>
-        IndividualModel _model;
+        /// <summary>ステートのキャッシュ</summary>
+        IState[] _cacheStates;
 
-        public StateMachine(State startState, IndividualModel model)
+        public StateMachine(params IState[] caches)
         {
-            _model = model
-                ?? throw new ArgumentNullException(nameof(model));
-            ChangeState(startState);
+            _cacheStates = caches.Clone() as IState[] 
+                ?? throw new InvalidCastException(nameof(caches));
         }
 
         /// <summary>
@@ -37,12 +35,18 @@ namespace Petrecord.Petria.State
         /// ステートを変更するメソッド
         /// </summary>
         /// <param name="next">次のステート</param>
-        void ChangeState(State next)
+        public void ChangeState(State next)
         {
+            // キャッシュ配列外のステートなら早期return
+            if ((int)next >= _cacheStates.Length) return;
+
+            // ステートから出る
             _currentState?.Exit();
 
-            // TODO:ステート生成
+            // ステート切り替え
+            _currentState = _cacheStates[(int)next];
 
+            // ステートに入る
             _currentState?.Entry();
         }
     }

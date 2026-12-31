@@ -1,9 +1,18 @@
+using Petrecord.Petria.Model;
+
 namespace Petrecord.Petria.State
 {
     /// <summary>誕生ステートの処理を定義したクラス</summary>
-    public sealed class BornState : IState
+    public class BornState : IState
     {
+        protected IndividualModel _model;
+
         public State CurrentState => State.Born;
+
+        public BornState(IndividualModel model)
+        {
+            _model = model;
+        }
 
         public void Entry()
         {

@@ -35,11 +35,9 @@ namespace Petrecord.Petria.Model
             Vector2 direction,
             LifeTime lifeTimeElapsed)
         {
-            // if (stateMachine == null) throw new ArgumentNullException(nameof(stateMachine));
 
             _individualID = individualID;
             _species = species;
-            // _stateMachine = stateMachine;
             _position = position;
             _direction = direction;
             _lifeTimeElapsed = lifeTimeElapsed;
