@@ -18,14 +18,13 @@ namespace Petrecord.Petri
             float radius,
             params SpeciesData[] speciesArray)
         {
-            var speciesDict = new Repository<Species, SpeciesData>();
             foreach (var species in speciesArray)
             {
                 if (species == null) continue;
-                speciesDict.TryAdd(species.Species, species);
+                SpeciesDictionary.TryAddSpecies(species.Species, species);
             }
 
-            _petriModel = new(radius, speciesDict);
+            _petriModel = new(radius);
         }
 
         /// <summary>

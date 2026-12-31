@@ -14,8 +14,6 @@ namespace Petrecord.Petri
         /// <summary>ペトリ皿の大きさ</summary>
         readonly float _radius;
         readonly Random _random = new();
-        /// <summary>ペトリアの種別データを管理するコレクション</summary>
-        readonly Repository<Species, SpeciesData> _speciesRepository;
         /// <summary>ペトリ皿内のペトリアを管理するコレクション</summary>
         readonly Repository<IndividualID, IndividualModel> _petriaRepository;
 
@@ -27,15 +25,11 @@ namespace Petrecord.Petri
         public IReadOnlyDictionary<IndividualID, IndividualModel> PetriaRepository => _petriaRepository?.Dict;
 
         public PetriModel(
-            float radius,
-            Repository<Species, SpeciesData> speciesRepository)
+            float radius)
         {
             if (radius == 0 || float.IsNaN(radius) || float.IsInfinity(radius))
                 throw new ArgumentOutOfRangeException(nameof(radius));
-            if (speciesRepository == null)
-                throw new ArgumentNullException(nameof(speciesRepository));
             _radius = MathF.Abs(radius);
-            _speciesRepository = speciesRepository;
             _petriaRepository = new();
         }
 
@@ -48,7 +42,7 @@ namespace Petrecord.Petri
         public async Task<IndividualModel> TryInject(Species species, Vector2 position, CancellationToken token)
         {
             // 種が登録されていない
-            if (!_speciesRepository.TryGetValue(species, out var speciesData))
+            if (!SpeciesDictionary.TryGetSpeciesData(species, out var speciesData))
                 return null;
 
             // ペトリ皿の範囲外
