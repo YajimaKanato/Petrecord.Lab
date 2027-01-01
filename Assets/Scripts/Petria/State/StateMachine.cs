@@ -35,7 +35,7 @@ namespace Petrecord.Petria.State
         /// ステートを変更するメソッド
         /// </summary>
         /// <param name="next">次のステート</param>
-        public void ChangeState(State next)
+        public void ChangeState(StateType next)
         {
             // キャッシュ配列外のステートなら早期return
             if ((int)next >= _cacheStates.Length) return;

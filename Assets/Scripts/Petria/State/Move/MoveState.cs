@@ -3,7 +3,7 @@ namespace Petrecord.Petria.State
     /// <summary>移動ステートの処理を定義したクラス</summary>
     public class MoveState : IState
     {
-        public State CurrentState => State.Move;
+        public StateType CurrentState => StateType.Move;
 
         public void Entry()
         {
@@ -15,7 +15,7 @@ namespace Petrecord.Petria.State
             
         }
 
-        public State Update(float delta)
+        public StateType Update(float delta)
         {
             return CurrentState;
         }

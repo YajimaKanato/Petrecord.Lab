@@ -21,21 +21,21 @@ namespace Petrecord.Petria.State
                 var behavior = data.SimulationData.Behavior;
 
                 // IStateの配列を作成
-                var states = new IState[(int)State.Count];
-                foreach (var state in Enum.GetValues(typeof(State)) as State[])
+                var states = new IState[(int)StateType.Count];
+                foreach (var state in Enum.GetValues(typeof(StateType)) as StateType[])
                 {
-                    if (state == State.Count) continue;
+                    if (state == StateType.Count) continue;
 
                     var index = (int)state;
                     switch (state)
                     {
-                        case State.Born:
+                        case StateType.Born:
                             states[index] = GenerateBornState(behavior.Born, model);
                             break;
-                        case State.Move:
+                        case StateType.Move:
                             states[index] = GenerateMoveState(behavior.Move, model);
                             break;
-                        case State.Dead:
+                        case StateType.Dead:
                             states[index] = GenerateDeadState(behavior.Dead, model);
                             break;
                         default:

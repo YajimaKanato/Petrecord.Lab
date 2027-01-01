@@ -7,7 +7,7 @@ namespace Petrecord.Petria.State
     {
         protected IndividualModel _model;
 
-        public State CurrentState => State.Born;
+        public StateType CurrentState => StateType.Born;
 
         public BornState(IndividualModel model)
         {
@@ -24,7 +24,7 @@ namespace Petrecord.Petria.State
             
         }
 
-        public State Update(float delta)
+        public StateType Update(float delta)
         {
             return CurrentState;
         }
