@@ -1,32 +1,20 @@
-using System;
 using Petrecord.Definition;
-using Petrecord.Petria.State;
 
 namespace Petrecord.Petria.Model
 {
     /// <summary>ペトリアの個体ごとのModel</summary>
     public class IndividualModel
     {
-        /// <summary>個体識別番号</summary>
-        readonly IndividualID _individualID;
-        /// <summary>ペトリアの種類</summary>
-        readonly Species _species;
-        /// <summary>状態管理オブジェクト</summary>
-        readonly StateMachine _stateMachine;
-        /// <summary>座標</summary>
-        Vector2 _position;
+        /// <summary>識別ID</summary>
+        public IndividualID IndividualID { get; }
+        /// <summary>種別ID</summary>
+        public Species Species { get; }
+        /// <summary>現在座標</summary>
+        public Vector2 Position { get; private set; }
         /// <summary>正面ベクトル</summary>
-        Vector2 _direction;
+        public Vector2 Direction { get; private set; }
         /// <summary>生存時間</summary>
-        LifeTime _lifeTimeElapsed;
-
-        #region プロパティ
-        public IndividualID IndividualID => _individualID;
-        public Species Species => _species;
-        public Vector2 Position => _position;
-        public Vector2 Direction => _direction;
-        public LifeTime LifeTimeElapsed => _lifeTimeElapsed;
-        #endregion
+        public LifeTime LifeTimeElapsed { get; private set; }
 
         public IndividualModel(
             IndividualID individualID,
@@ -36,11 +24,19 @@ namespace Petrecord.Petria.Model
             LifeTime lifeTimeElapsed)
         {
 
-            _individualID = individualID;
-            _species = species;
-            _position = position;
-            _direction = direction;
-            _lifeTimeElapsed = lifeTimeElapsed;
+            IndividualID = individualID;
+            Species = species;
+            Position = position;
+            Direction = direction;
+            LifeTimeElapsed = lifeTimeElapsed;
+        }
+
+        /// <summary>
+        /// 誕生を行うメソッド
+        /// </summary>
+        public void Born()
+        {
+
         }
 
         /// <summary>
@@ -50,8 +46,16 @@ namespace Petrecord.Petria.Model
         /// <param name="direction">更新後正面ベクトル</param>
         public void Move(Vector2 position, Vector2 direction)
         {
-            _position = position;
-            _direction = direction;
+            Position = position;
+            Direction = direction;
+        }
+
+        /// <summary>
+        /// 死滅を行うメソッド
+        /// </summary>
+        public void Dead()
+        {
+
         }
     }   
 }
