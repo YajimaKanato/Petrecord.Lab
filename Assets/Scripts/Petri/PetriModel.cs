@@ -11,25 +11,22 @@ namespace Petrecord.Petri
     /// <summary>ペトリ皿の状態を定義したクラス</summary>
     public class PetriModel
     {
-        /// <summary>ペトリ皿の大きさ</summary>
-        readonly float _radius;
         readonly Random _random = new();
         /// <summary>ペトリ皿内のペトリアを管理するコレクション</summary>
-        readonly Repository<IndividualID, IndividualModel> _petriaRepository;
-
-        public float Radius => _radius;
+        readonly Dictionary<IndividualID, IndividualModel> _petriaRepository;
+        /// <summary>ペトリ皿の大きさ</summary>
+        public float Radius { get; private set; }
 
         /// <summary>
         /// 読み取り専用のペトリ皿の状況を取得するプロパティ
         /// </summary>
-        public IReadOnlyDictionary<IndividualID, IndividualModel> PetriaRepository => _petriaRepository?.Dict;
+        public IReadOnlyDictionary<IndividualID, IndividualModel> PetriaRepository => _petriaRepository;
 
-        public PetriModel(
-            float radius)
+        public PetriModel(float radius)
         {
             if (radius == 0 || float.IsNaN(radius) || float.IsInfinity(radius))
                 throw new ArgumentOutOfRangeException(nameof(radius));
-            _radius = MathF.Abs(radius);
+            Radius = MathF.Abs(radius);
             _petriaRepository = new();
         }
 
@@ -46,7 +43,7 @@ namespace Petrecord.Petri
                 return null;
 
             // ペトリ皿の範囲外
-            if (Vector2.SqrMagnitude(Vector2.Zero, position) > _radius * _radius)
+            if (Vector2.SqrMagnitude(Vector2.Zero, position) > Radius * Radius)
                 return null;
 
             // 新しいIDが生成できるまでループ
@@ -58,7 +55,7 @@ namespace Petrecord.Petri
 
                 // 重複なしIDを生成
                 id = IndividualIDGenerator.GenerateID();
-                if (!_petriaRepository.Contains(id)) break;
+                if (!_petriaRepository.ContainsKey(id)) break;
 
                 // キャンセル
                 token.ThrowIfCancellationRequested();
