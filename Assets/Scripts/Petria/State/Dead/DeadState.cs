@@ -1,9 +1,11 @@
+using Petrecord.Petria.Model;
+
 namespace Petrecord.Petria.State
 {
     /// <summary>死滅ステートの処理を定義したクラス</summary>
     public class DeadState : IState
     {
-        public StateType CurrentState => StateType.Dead;
+        public StateType OwnState => StateType.Dead;
 
         public void Entry()
         {
@@ -17,7 +19,7 @@ namespace Petrecord.Petria.State
 
         public StateType Update(float delta)
         {
-            return CurrentState;
+            return OwnState;
         }
     }
 }

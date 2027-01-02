@@ -57,7 +57,7 @@ namespace Petrecord.Petria.State
         {
             return type switch
             {
-                BornType.Basic => null,
+                BornType.Basic => new BornState(),
                 _ => null
             };
         }
@@ -70,13 +70,19 @@ namespace Petrecord.Petria.State
         /// <returns>移動ステート</returns>
         static IState GenerateMoveState(MoveType type, IndividualModel model)
         {
-            return type switch
+            var move = new MoveState(model);
+            switch(type)
             {
-                MoveType.Straight => null,
-                MoveType.Curve => null,
-                MoveType.Meandering => null,
-                _ => null
+                case MoveType.Straight:
+                    break;
+                case MoveType.Curve:
+                    break;
+                case MoveType.Meandering:
+                    break;
+                default:
+                    return null;
             };
+            return move;
         }
 
         /// <summary>
@@ -89,7 +95,7 @@ namespace Petrecord.Petria.State
         {
             return type switch
             {
-                DeadType.Basic => null,
+                DeadType.Basic => new DeadState(),
                 _ => null
             };
         }

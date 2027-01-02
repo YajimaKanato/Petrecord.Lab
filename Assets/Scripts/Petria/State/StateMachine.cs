@@ -25,7 +25,7 @@ namespace Petrecord.Petria.State
             if (_currentState == null) return;
             var result = _currentState.Update(delta);
 
-            if (result != _currentState.CurrentState)
+            if (result != _currentState.OwnState)
             {
                 ChangeState(result);
             }
