@@ -1,6 +1,6 @@
 using System;
 
-namespace Petrecord
+namespace Petrecord.Definition
 {
     /// <summary>ゲーム内リソース「Petrin」の残高または数量</summary>
     public readonly struct Petrin : IEquatable<Petrin>

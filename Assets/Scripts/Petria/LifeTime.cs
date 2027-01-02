@@ -1,6 +1,6 @@
 using System;
 
-namespace Petrecord.Petria.Definition
+namespace Petrecord.Definition
 {
     /// <summary>生存時間を定義するValueObject</summary>
     public readonly struct LifeTime : IEquatable<LifeTime>, IComparable<LifeTime>

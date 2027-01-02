@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Petrecord.Petria.Definition
 {
     /// <summary>図鑑に関するデータ</summary>

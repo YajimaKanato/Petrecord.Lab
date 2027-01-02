@@ -1,3 +1,5 @@
+using Petrecord.Definition;
+
 namespace Petrecord.Petria.Definition
 {
     /// <summary>投入に関するデータ</summary>
