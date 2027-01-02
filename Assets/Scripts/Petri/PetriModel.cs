@@ -17,11 +17,6 @@ namespace Petrecord.Petri
         /// <summary>ペトリ皿の大きさ</summary>
         public float Radius { get; private set; }
 
-        /// <summary>
-        /// 読み取り専用のペトリ皿の状況を取得するプロパティ
-        /// </summary>
-        public IReadOnlyDictionary<IndividualID, IndividualModel> PetriaRepository => _petriaRepository;
-
         public PetriModel(float radius)
         {
             if (radius == 0 || float.IsNaN(radius) || float.IsInfinity(radius))
@@ -66,6 +61,14 @@ namespace Petrecord.Petri
             var direction = Vector2.RandomNormalizedDirection(_random);
             var model = new IndividualModel(id, species, position, direction, new(0));
             return _petriaRepository.TryAdd(id, model) ? model : null;
+        }
+
+        public async void Update(float delta)
+        {
+            foreach(var model in _petriaRepository.Values)
+            {
+                model?.Update(delta);
+            }
         }
     }
 }

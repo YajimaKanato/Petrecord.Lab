@@ -1,10 +1,13 @@
+using System;
 using Petrecord.Definition;
+using Petrecord.Petria.State;
 
 namespace Petrecord.Petria.Model
 {
     /// <summary>ペトリアの個体ごとのModel</summary>
     public class IndividualModel
     {
+        readonly StateMachine _stateMachine;
         /// <summary>識別ID</summary>
         public IndividualID IndividualID { get; }
         /// <summary>種別ID</summary>
@@ -29,33 +32,18 @@ namespace Petrecord.Petria.Model
             Position = position;
             Direction = direction;
             LifeTimeElapsed = lifeTimeElapsed;
+
+            _stateMachine = StateMachineGenerator.GenerateStateMachine(this)
+                ?? throw new InvalidOperationException();
         }
 
         /// <summary>
-        /// 誕生を行うメソッド
+        /// 継続実行するメソッド
         /// </summary>
-        public void Born()
+        /// <param name="delta">経過時間</param>
+        public void Update(float delta)
         {
-
-        }
-
-        /// <summary>
-        /// 移動を行うメソッド
-        /// </summary>
-        /// <param name="position">更新後座標</param>
-        /// <param name="direction">更新後正面ベクトル</param>
-        public void Move(Vector2 position, Vector2 direction)
-        {
-            Position = position;
-            Direction = direction;
-        }
-
-        /// <summary>
-        /// 死滅を行うメソッド
-        /// </summary>
-        public void Dead()
-        {
-
+            _stateMachine?.Update(delta);
         }
     }   
 }

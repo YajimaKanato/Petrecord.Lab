@@ -48,7 +48,7 @@ namespace Petrecord.Petri
         /// <param name="delta">進めた時間</param>
         public void Step(float delta)
         {
-
+            _petriModel?.Update(delta);
         }
 
         /// <summary>
